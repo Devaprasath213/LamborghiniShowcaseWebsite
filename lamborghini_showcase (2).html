@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamborghini - Born To Be Wild</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background-color: black;
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: black; }
+        ::-webkit-scrollbar-thumb { background: goldenrod; border-radius: 3px; }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: black;
+            border-bottom: 2px solid goldenrod;
+            z-index: 1000;
+            padding: 14px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: goldenrod;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-style: italic;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+        }
+
+        nav ul li a {
+            color: lightgray;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+            transition: color 0.3s;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a:hover {
+            color: goldenrod;
+            border-bottom: 2px solid goldenrod;
+        }
+
+        #home {
+            height: 100vh;
+            background-color: black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            left: 55px;
+            top: 15%;
+            height: 70%;
+            width: 3px;
+            background: linear-gradient(to bottom, transparent, goldenrod, transparent);
+        }
+
+        .hero-logo-mark {
+            width: 80px;
+            height: auto;
+            margin-bottom: 16px;
+            object-fit: contain;
+        }
+
+        .hero-tag {
+            background-color: goldenrod;
+            color: black;
+            font-size: 11px;
+            font-family: Arial, sans-serif;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            padding: 5px 16px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .hero-title {
+            font-size: 78px;
+            font-weight: 900;
+            line-height: 1.0;
+            font-family: Arial Black, Arial, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .hero-title span {
+            color: goldenrod;
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            color: gray;
+            letter-spacing: 2px;
+            font-family: Arial, sans-serif;
+            margin-bottom: 38px;
+            max-width: 380px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn-primary {
+            background-color: goldenrod;
+            color: black;
+            padding: 13px 36px;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            border: 2px solid goldenrod;
+            transition: background-color 0.3s, color 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: goldenrod;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            padding: 13px 36px;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            border: 2px solid dimgray;
+            transition: border-color 0.3s, color 0.3s;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            border-color: goldenrod;
+            color: goldenrod;
+        }
+
+        section {
+            padding: 90px 80px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: goldenrod;
+            font-family: Arial, sans-serif;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 900;
+            font-family: Arial Black, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title span { color: goldenrod; }
+
+        .divider {
+            width: 50px;
+            height: 3px;
+            background-color: goldenrod;
+            margin: 16px auto 0;
+        }
+
+        #about {
+            background-color: charcoal;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .about-image-box img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+            border-left: 4px solid goldenrod;
+        }
+
+        .about-content h3 {
+            font-size: 28px;
+            font-weight: 900;
+            font-family: Arial Black, sans-serif;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+
+        .about-content h3 span { color: goldenrod; }
+
+        .about-content p {
+            color: darkgray;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 14px;
+            font-family: Georgia, serif;
+        }
+
+        .about-features {
+            margin-top: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: silver;
+        }
+
+        .about-feature::before {
+            content: '▶';
+            color: goldenrod;
+            font-size: 9px;
+            flex-shrink: 0;
+        }
+
+        .quote-banner {
+            background-color: charcoal;
+            border-top: 2px solid goldenrod;
+            border-bottom: 2px solid goldenrod;
+            padding: 55px 80px;
+            text-align: center;
+        }
+
+        .quote-banner blockquote {
+            font-size: 24px;
+            font-style: italic;
+            color: goldenrod;
+            font-family: Georgia, serif;
+            max-width: 720px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .quote-banner cite {
+            display: block;
+            margin-top: 14px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: dimgray;
+            font-family: Arial, sans-serif;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+
+        #models {
+            background-color: darkslategray;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .model-card {
+            background-color: charcoal;
+            border: 1px solid darkcharcoal;
+            overflow: hidden;
+            position: relative;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .model-card:hover {
+            border-color: goldenrod;
+            transform: translateY(-5px);
+        }
+
+        .model-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .model-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .model-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background-color: goldenrod;
+            color: black;
+            font-size: 10px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding: 3px 9px;
+            text-transform: uppercase;
+        }
+
+        .model-info { padding: 20px; }
+
+        .model-name {
+            font-size: 20px;
+            font-weight: 900;
+            font-family: Arial Black, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .model-type {
+            font-size: 10px;
+            color: goldenrod;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+            margin: 5px 0 12px;
+        }
+
+        .model-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid smokyblack;
+        }
+
+        .spec { text-align: center; }
+
+        .spec-value {
+            font-size: 18px;
+            font-weight: 900;
+            color: goldenrod;
+            font-family: Arial Black, sans-serif;
+        }
+
+        .spec-label {
+            font-size: 9px;
+            color: dimgray;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+            margin-top: 2px;
+        }
+
+        #features {
+            background-color: black;
+        }
+
+        .sticky-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1050px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .sticky-left {
+            position: sticky;
+            top: 90px;
+        }
+
+        .sticky-label {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: goldenrod;
+            font-family: Arial, sans-serif;
+            margin-bottom: 10px;
+        }
+
+        .sticky-title {
+            font-size: 34px;
+            font-weight: 900;
+            font-family: Arial Black, sans-serif;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+
+        .sticky-title span { color: goldenrod; }
+
+        .sticky-desc {
+            font-size: 14px;
+            color: gray;
+            line-height: 1.85;
+            font-family: Georgia, serif;
+            margin-bottom: 28px;
+        }
+
+        .sticky-counter {
+            display: flex;
+            gap: 30px;
+        }
+
+        .sticky-stat-num {
+            font-size: 34px;
+            font-weight: 900;
+            color: goldenrod;
+            font-family: Arial Black, sans-serif;
+            line-height: 1;
+        }
+
+        .sticky-stat-label {
+            font-size: 10px;
+            color: dimgray;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+            margin-top: 4px;
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .feature-card {
+            background-color: charcoal;
+            border: 1px solid darkcharcoal;
+            border-left: 3px solid goldenrod;
+            padding: 22px 24px;
+            transition: background-color 0.3s;
+        }
+
+        .feature-card:hover {
+            background-color: darkolive;
+        }
+
+        .feature-card-title {
+            font-size: 14px;
+            font-weight: 900;
+            font-family: Arial Black, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .feature-card-desc {
+            font-size: 13px;
+            color: gray;
+            line-height: 1.8;
+            font-family: Georgia, serif;
+        }
+
+        #heritage {
+            background-color: charcoal;
+        }
+
+        .timeline {
+            max-width: 760px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, goldenrod, saddlebrown, goldenrod);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 38px;
+            padding-left: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 7px;
+            width: 12px;
+            height: 12px;
+            background-color: goldenrod;
+            border: 3px solid charcoal;
+            border-radius: 50%;
+        }
+
+        .timeline-year {
+            font-size: 11px;
+            color: goldenrod;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 900;
+            font-family: Arial Black, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
+        }
+
+        .timeline-desc {
+            font-size: 13px;
+            color: gray;
+            line-height: 1.8;
+            font-family: Georgia, serif;
+        }
+
+        #gallery {
+            background-color: darkslategray;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 260px);
+            gap: 12px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+            filter: brightness(0.85);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.04);
+            filter: brightness(1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, black);
+            padding: 28px 16px 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: goldenrod;
+            font-family: Arial, sans-serif;
+        }
+
+        #specs {
+            background-color: charcoal;
+        }
+
+        .specs-table-wrap {
+            max-width: 920px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        thead { background-color: goldenrod; }
+
+        thead th {
+            padding: 14px 20px;
+            text-align: left;
+            color: black;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 11px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid smokyblack;
+            transition: background-color 0.2s;
+        }
+
+        tbody tr:hover { background-color: darkcharcoal; }
+
+        tbody td {
+            padding: 14px 20px;
+            color: lightgray;
+        }
+
+        tbody td:first-child {
+            color: white;
+            font-weight: bold;
+        }
+
+        .gold-text {
+            color: goldenrod;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: jetblack;
+            border-top: 2px solid goldenrod;
+            padding: 50px 80px 28px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 36px;
+        }
+
+        .footer-brand .logo {
+            font-size: 20px;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .footer-brand p {
+            color: dimgray;
+            font-size: 13px;
+            line-height: 1.9;
+            font-family: Arial, sans-serif;
+        }
+
+        .footer-col h4 {
+            color: goldenrod;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+            margin-bottom: 14px;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 9px; }
+
+        .footer-col ul li a {
+            color: dimgray;
+            text-decoration: none;
+            font-size: 13px;
+            font-family: Arial, sans-serif;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover { color: goldenrod; }
+
+        .footer-bottom {
+            border-top: 1px solid smokyblack;
+            padding-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            color: dimgray;
+            font-size: 12px;
+            font-family: Arial, sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .footer-bottom p span { color: goldenrod; }
+
+
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><span>LAMBO</span>RGHINI</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#models">Models</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#heritage">Heritage</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#specs">Specs</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+
+        <img src="logo.png" alt="Lamborghini Logo" class="hero-logo-mark">
+
+        <div class="hero-tag">&#9658; Est. 1963 &nbsp;|&nbsp; Sant'Agata Bolognese, Italy</div>
+        <h1 class="hero-title">
+            Fear<br>
+            <span>Nothing.</span>
+        </h1>
+        <p class="hero-subtitle">
+            Where raw Italian engineering meets the soul of a raging bull.
+        </p>
+        <div class="hero-buttons">
+            <a href="#models" class="btn-primary">Explore Models</a>
+            <a href="#about" class="btn-secondary">Our Legacy</a>
+        </div>
+
+
+    </section>
+
+    <section id="about">
+        <div class="section-header">
+            <p class="section-label">Our Story</p>
+            <h2 class="section-title">Born From <span>Fire</span></h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-image-box">
+                <img src="Revuelto.webp" alt="Lamborghini Revuelto">
+            </div>
+            <div class="about-content">
+                <h3>The Legend of the <span>Raging Bull</span></h3>
+                <p>
+                    Automobili Lamborghini was founded in 1963 by Ferruccio Lamborghini — a tractor manufacturer who dared to challenge Ferrari. What began as a personal vendetta became the most passionate automotive brand the world has ever seen.
+                </p>
+                <p>
+                    Every Lamborghini is designed, engineered, and hand-assembled in Sant'Agata Bolognese, Italy — where the obsession with perfection never sleeps.
+                </p>
+                <div class="about-features">
+                    <div class="about-feature">Hand-assembled in Italy with 100% Italian craftsmanship</div>
+                    <div class="about-feature">Mid-mounted V10 and V12 naturally aspirated engines</div>
+                    <div class="about-feature">Carbon fiber monocoque chassis construction</div>
+                    <div class="about-feature">Four-wheel drive and torque vectoring systems</div>
+                    <div class="about-feature">Aerodynamic design inspired by fighter jets</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="quote-banner">
+        <blockquote>
+            "If you want a sports car, buy a Ferrari. If you want a super sports car, you buy a Lamborghini."
+        </blockquote>
+        <cite>— Ferruccio Lamborghini, Founder</cite>
+    </div>
+
+    <section id="models">
+        <div class="section-header">
+            <p class="section-label">Current Lineup</p>
+            <h2 class="section-title">Choose Your <span>Beast</span></h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="models-grid">
+
+            <div class="model-card">
+                <img src="Revuelto1.webp" alt="Revuelto">
+                <div class="model-badge">New 2024</div>
+                <div class="model-info">
+                    <div class="model-name">Revuelto</div>
+                    <div class="model-type">V12 Hybrid Supercar</div>
+                    <p style="color:gray;font-size:13px;font-family:Arial;line-height:1.6;">Successor to the Aventador — 1,001 HP hybrid V12. The most powerful Lamborghini ever made.</p>
+                    <div class="model-specs">
+                        <div class="spec"><div class="spec-value">1001</div><div class="spec-label">HP</div></div>
+                        <div class="spec"><div class="spec-value">2.5s</div><div class="spec-label">0-100</div></div>
+                        <div class="spec"><div class="spec-value">350</div><div class="spec-label">Top km/h</div></div>
+                        <div class="spec"><div class="spec-value">V12</div><div class="spec-label">Engine</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <img src="Huracan.webp" alt="Huracan">
+                <div class="model-badge">Iconic</div>
+                <div class="model-info">
+                    <div class="model-name">Huracan</div>
+                    <div class="model-type">V10 Sports Car</div>
+                    <p style="color:gray;font-size:13px;font-family:Arial;line-height:1.6;">The purest naturally aspirated V10. Screams to 8,500 RPM with razor-sharp precision.</p>
+                    <div class="model-specs">
+                        <div class="spec"><div class="spec-value">640</div><div class="spec-label">HP</div></div>
+                        <div class="spec"><div class="spec-value">2.9s</div><div class="spec-label">0-100</div></div>
+                        <div class="spec"><div class="spec-value">325</div><div class="spec-label">Top km/h</div></div>
+                        <div class="spec"><div class="spec-value">V10</div><div class="spec-label">Engine</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <img src="Urus.webp" alt="Urus">
+                <div class="model-badge">SUV</div>
+                <div class="model-info">
+                    <div class="model-name">Urus</div>
+                    <div class="model-type">Super Sport Utility</div>
+                    <p style="color:gray;font-size:13px;font-family:Arial;line-height:1.6;">The world's first Super SUV — supercar thrills with everyday versatility.</p>
+                    <div class="model-specs">
+                        <div class="spec"><div class="spec-value">666</div><div class="spec-label">HP</div></div>
+                        <div class="spec"><div class="spec-value">3.3s</div><div class="spec-label">0-100</div></div>
+                        <div class="spec"><div class="spec-value">305</div><div class="spec-label">Top km/h</div></div>
+                        <div class="spec"><div class="spec-value">V8T</div><div class="spec-label">Engine</div></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="section-header">
+            <p class="section-label">Engineering</p>
+            <h2 class="section-title">Built <span>Different</span></h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="sticky-container">
+
+            <div class="sticky-left">
+                <p class="sticky-label">Why Lamborghini</p>
+                <h3 class="sticky-title">Not a Car.<br><span>A Statement.</span></h3>
+                <p class="sticky-desc">
+                    Every component in a Lamborghini is engineered with one goal — to make you feel something no other car ever could. From the carbon fiber tub to the screaming V12, nothing is ordinary.
+                </p>
+                <div class="sticky-counter">
+                    <div>
+                        <div class="sticky-stat-num">60+</div>
+                        <div class="sticky-stat-label">Years</div>
+                    </div>
+                    <div>
+                        <div class="sticky-stat-num">10k+</div>
+                        <div class="sticky-stat-label">Cars / Year</div>
+                    </div>
+                    <div>
+                        <div class="sticky-stat-num">50+</div>
+                        <div class="sticky-stat-label">Countries</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-list">
+
+                <div class="feature-card">
+                    <div class="feature-card-title">Hybrid V12 Powertrain</div>
+                    <div class="feature-card-desc">The Revuelto combines a 6.5L naturally aspirated V12 with three electric motors, producing 1,001 HP combined. Power goes to all four wheels via a dual-clutch gearbox for instant, seamless acceleration.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">Carbon Fiber Monocoque</div>
+                    <div class="feature-card-desc">The entire chassis is a single-piece carbon fiber shell — lighter than steel, stronger than aluminium. This keeps weight low while providing a rigid, safe structure for extreme performance driving.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">Active Aerodynamics</div>
+                    <div class="feature-card-desc">Lamborghini's ALA system uses electronically controlled flaps that open or close to generate downforce or reduce drag depending on speed and driving mode — all without the driver doing anything.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">LDVI Drive Intelligence</div>
+                    <div class="feature-card-desc">The LDVI brain predicts driver intent and adjusts suspension, steering, throttle, and torque distribution in real time across Strada, Sport, and Corsa driving modes automatically.</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-title">Ad Personam Customization</div>
+                    <div class="feature-card-desc">Lamborghini's Ad Personam programme lets owners create a truly unique car — from thousands of paint options and interior trims to one-of-a-kind bespoke configurations, all built entirely by hand in Italy.</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="heritage">
+        <div class="section-header">
+            <p class="section-label">The Journey</p>
+            <h2 class="section-title">Six Decades of <span>Glory</span></h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-year">1963</div>
+                <div class="timeline-title">The Brand Is Born</div>
+                <div class="timeline-desc">Ferruccio Lamborghini founds Automobili Lamborghini S.p.A. in Sant'Agata Bolognese, Italy. The bull emblem is chosen — the same zodiac sign as Ferruccio himself.</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">1966</div>
+                <div class="timeline-title">Miura — The First Supercar</div>
+                <div class="timeline-desc">The Lamborghini Miura stuns the Geneva Motor Show. Widely regarded as the world's first true supercar, its mid-engine layout changed the automotive world forever.</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">1974</div>
+                <div class="timeline-title">The Countach Revolution</div>
+                <div class="timeline-desc">The Countach shocks the world with its radical wedge shape and scissor doors. It becomes the definitive poster car of a generation.</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2001</div>
+                <div class="timeline-title">The Murciélago Era</div>
+                <div class="timeline-desc">Under Audi/VW Group ownership, Lamborghini launches the Murciélago — bringing German precision to Italian passion for the first time.</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2011</div>
+                <div class="timeline-title">Aventador Takes the Throne</div>
+                <div class="timeline-desc">The Aventador LP 700-4 debuts with a carbon fiber monocoque and a screaming 6.5L V12. It becomes the defining Lamborghini of the 2010s.</div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-year">2023</div>
+                <div class="timeline-title">Revuelto — The Hybrid Future</div>
+                <div class="timeline-desc">The Revuelto arrives as the world's first hybrid V12 supercar, producing 1,001 horsepower and marking a bold new chapter in Lamborghini history.</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="section-header">
+            <p class="section-label">Visual Gallery</p>
+            <h2 class="section-title">Art in <span>Motion</span></h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="Revuelto_motion.webp" alt="Revuelto 2024">
+                <div class="gallery-overlay"><span>Revuelto 2024</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="Urus_motion.webp" alt="Urus S">
+                <div class="gallery-overlay"><span>Urus S</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="Huracan_motion.webp" alt="Huracan Performante">
+                <div class="gallery-overlay"><span>Huracan Performante</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="roadster.avif" alt="Aventador Roadster">
+                <div class="gallery-overlay"><span>Aventador Roadster</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="specs">
+        <div class="section-header">
+            <p class="section-label">Technical Data</p>
+            <h2 class="section-title">Spec <span>Comparison</span></h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="specs-table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Engine</th>
+                        <th>Horsepower</th>
+                        <th>Torque (Nm)</th>
+                        <th>0-100 km/h</th>
+                        <th>Top Speed</th>
+                        <th>Drive</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Revuelto</td>
+                        <td>6.5L V12 + 3 Electric</td>
+                        <td class="gold-text">1,001 HP</td>
+                        <td>725 Nm</td>
+                        <td class="gold-text">2.5 sec</td>
+                        <td>350 km/h</td>
+                        <td>AWD</td>
+                    </tr>
+                    <tr>
+                        <td>Huracan EVO</td>
+                        <td>5.2L V10</td>
+                        <td>640 HP</td>
+                        <td>600 Nm</td>
+                        <td>2.9 sec</td>
+                        <td>325 km/h</td>
+                        <td>AWD</td>
+                    </tr>
+                    <tr>
+                        <td>Huracan RWD</td>
+                        <td>5.2L V10</td>
+                        <td>610 HP</td>
+                        <td>560 Nm</td>
+                        <td>3.4 sec</td>
+                        <td>320 km/h</td>
+                        <td>RWD</td>
+                    </tr>
+                    <tr>
+                        <td>Urus S</td>
+                        <td>4.0L V8 Bi-Turbo</td>
+                        <td class="gold-text">666 HP</td>
+                        <td>850 Nm</td>
+                        <td>3.5 sec</td>
+                        <td>305 km/h</td>
+                        <td>AWD</td>
+                    </tr>
+                    <tr>
+                        <td>Urus Performante</td>
+                        <td>4.0L V8 Bi-Turbo</td>
+                        <td>666 HP</td>
+                        <td>850 Nm</td>
+                        <td class="gold-text">3.3 sec</td>
+                        <td>306 km/h</td>
+                        <td>AWD</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <span class="logo"><span>LAMBO</span>RGHINI</span>
+                <p>Automobili Lamborghini S.p.A.<br>
+                Via Modena, 12 - 40019<br>
+                Sant'Agata Bolognese, Italy<br><br>
+                Crafting legends since 1963.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Models</h4>
+                <ul>
+                    <li><a href="#models">Revuelto</a></li>
+                    <li><a href="#models">Huracan EVO</a></li>
+                    <li><a href="#models">Huracan RWD</a></li>
+                    <li><a href="#models">Urus S</a></li>
+                    <li><a href="#models">Urus Performante</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#heritage">Heritage</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#specs">Specifications</a></li>
+                </ul>
+            </div>
+
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>2024 <span>Automobili Lamborghini S.p.A.</span> — All Rights Reserved.</p>
+            <p>Made by <span>Devaprasath</span> | Amrita University</p>
+        </div>
+    </footer>
+
+
+
+    <script>
+        window.addEventListener('scroll', function () {
+            var sections = document.querySelectorAll('section');
+            var navLinks = document.querySelectorAll('nav ul li a');
+            var scrollPos = window.scrollY + 100;
+
+            sections.forEach(function (section) {
+                if (scrollPos >= section.offsetTop && scrollPos < section.offsetTop + section.offsetHeight) {
+                    navLinks.forEach(function (link) {
+                        link.style.color = 'lightgray';
+                        link.style.borderBottomColor = 'transparent';
+                    });
+                    var activeLink = document.querySelector('nav ul li a[href="#' + section.id + '"]');
+                    if (activeLink) {
+                        activeLink.style.color = 'goldenrod';
+                        activeLink.style.borderBottomColor = 'goldenrod';
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
